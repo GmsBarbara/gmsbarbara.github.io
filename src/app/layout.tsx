@@ -9,6 +9,7 @@ import "@fontsource/mrs-saint-delafield/400.css";
 import "./globals.css";
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://gmsbarbara.github.io"),
   title: "Barbara Gomes · Desenvolvedora Full Stack",
   description:
     "Desenvolvedora Full Stack: Node.js, TypeScript, PHP, React e React Native. Web scraping, automação e IA aplicada.",
