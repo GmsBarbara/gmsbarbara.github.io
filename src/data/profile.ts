@@ -41,11 +41,14 @@ export const projects: Project[] = [
   {
     slug: "pomodoro",
     name: "App Pomodoro",
-    summary: "Timer de foco com player de lofi integrado.",
+    summary: "Timer de foco em que uma cerejeira cresce a cada pomodoro, com player de lofi. Roda no celular e na web.",
     stack: ["React Native", "Expo", "TypeScript"],
-    status: "em construção",
+    status: "publicado",
     preview: "pomodoro",
-    links: [],
+    links: [
+      { label: "Abrir app", href: "https://gmsbarbara.github.io/pomodoro-lofi/" },
+      { label: "Ver código", href: "https://github.com/GmsBarbara/pomodoro-lofi" },
+    ],
   },
   {
     slug: "assistente-documentos",

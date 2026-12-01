@@ -51,11 +51,15 @@ export default function Home() {
                     {project.status === "em construção" && " Em construção."}
                   </p>
                   <p className={styles.stack}>{project.stack.join(" · ")}</p>
-                  {project.links.map((link) => (
-                    <a key={link.href} href={link.href} target="_blank" rel="noreferrer" className={styles.cardLink}>
-                      {link.label}
-                    </a>
-                  ))}
+                  {project.links.length > 0 && (
+                    <div className={styles.cardLinks}>
+                      {project.links.map((link) => (
+                        <a key={link.href} href={link.href} target="_blank" rel="noreferrer" className={styles.cardLink}>
+                          {link.label}
+                        </a>
+                      ))}
+                    </div>
+                  )}
                 </div>
               </li>
             ))}
