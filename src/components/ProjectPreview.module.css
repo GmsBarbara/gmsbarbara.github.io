@@ -90,3 +90,67 @@
   background: var(--rose);
   border-radius: 4px 4px 0 0;
 }
+
+/* Cada ilustração ganha vida quando o mouse passa pelo cartão */
+.code > span {
+  transition:
+    opacity 0.3s,
+    transform 0.3s;
+}
+:where(li:hover) .code > span:not(:first-child) {
+  animation: type 0.45s both;
+}
+:where(li:hover) .code > span:nth-child(3) {
+  animation-delay: 0.1s;
+}
+:where(li:hover) .code > span:nth-child(4) {
+  animation-delay: 0.2s;
+}
+
+.phone {
+  transition:
+    box-shadow 0.4s,
+    transform 0.4s;
+}
+:where(li:hover) .phone {
+  transform: rotate(-4deg);
+  box-shadow: 0 0 28px rgba(181, 86, 111, 0.5);
+}
+:where(li:hover) .timer {
+  animation: tick 1s steps(1) infinite;
+}
+
+.question,
+.answer {
+  transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+:where(li:hover) .question {
+  transform: translateX(-6px);
+}
+:where(li:hover) .answer {
+  animation: type 0.5s 0.15s both;
+}
+
+@keyframes type {
+  from {
+    opacity: 0;
+    transform: translateX(-8px);
+  }
+}
+@keyframes tick {
+  50% {
+    opacity: 0.55;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :where(li:hover) .code > span,
+  :where(li:hover) .timer,
+  :where(li:hover) .answer {
+    animation: none;
+  }
+  :where(li:hover) .phone,
+  :where(li:hover) .question {
+    transform: none;
+  }
+}

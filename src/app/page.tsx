@@ -1,4 +1,5 @@
 import { ContactForm } from "@/components/ContactForm";
+import { Portrait } from "@/components/Portrait";
 import { ProjectPreview } from "@/components/ProjectPreview";
 import { profile, projects, steps } from "@/data/profile";
 import styles from "./page.module.css";
@@ -32,19 +33,7 @@ export default function Home() {
             </div>
           </div>
 
-          <div className={styles.portrait}>
-            <div className={styles.glow} aria-hidden="true" />
-            {/* eslint-disable-next-line @next/next/no-img-element -- site estático, sem otimização de imagem */}
-            <img src="/barbara.webp" alt={`Foto de ${profile.name}`} className={styles.photo} width={760} height={1021} />
-            <div className={`${styles.badge} ${styles.badgeLeft}`}>
-              <p className={styles.badgeNumber}>{profile.since}</p>
-              <p className={styles.badgeText}>{profile.sinceLabel}</p>
-            </div>
-            <div className={`${styles.badge} ${styles.badgeRight}`}>
-              <p className={styles.badgeLabel}>Foco</p>
-              <p className={styles.badgeStrong}>{profile.focus}</p>
-            </div>
-          </div>
+          <Portrait name={profile.name} since={profile.since} sinceLabel={profile.sinceLabel} focus={profile.focus} />
         </section>
 
         <section id="projetos" className={styles.section} aria-labelledby="titulo-projetos">
