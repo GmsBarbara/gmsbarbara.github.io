@@ -30,28 +30,22 @@
   color: #e58a9e;
 }
 
-.center {
+.sakura {
   display: flex;
   align-items: center;
   justify-content: center;
+  overflow: hidden;
+  background: #1d0f13;
 }
-
-.phone {
-  width: 104px;
-  height: 176px;
-  border: 2px solid var(--rose);
-  border-radius: 22px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 4px;
+.sakuraImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 38%;
+  transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
-
-.timer {
-  font-size: 28px;
-  font-weight: 700;
-  color: var(--heading);
+:where(li:hover) .sakuraImage {
+  transform: scale(1.08);
 }
 
 .chat {
@@ -107,19 +101,6 @@
   animation-delay: 0.2s;
 }
 
-.phone {
-  transition:
-    box-shadow 0.4s,
-    transform 0.4s;
-}
-:where(li:hover) .phone {
-  transform: rotate(-4deg);
-  box-shadow: 0 0 28px rgba(181, 86, 111, 0.5);
-}
-:where(li:hover) .timer {
-  animation: tick 1s steps(1) infinite;
-}
-
 .question,
 .answer {
   transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
@@ -137,19 +118,13 @@
     transform: translateX(-8px);
   }
 }
-@keyframes tick {
-  50% {
-    opacity: 0.55;
-  }
-}
 
 @media (prefers-reduced-motion: reduce) {
   :where(li:hover) .code > span,
-  :where(li:hover) .timer,
   :where(li:hover) .answer {
     animation: none;
   }
-  :where(li:hover) .phone,
+  :where(li:hover) .sakuraImage,
   :where(li:hover) .question {
     transform: none;
   }

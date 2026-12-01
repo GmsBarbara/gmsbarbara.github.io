@@ -22,11 +22,15 @@ export function ProjectPreview({ kind }: { kind: Preview }) {
 
   if (kind === "pomodoro") {
     return (
-      <div className={`${styles.box} ${styles.center}`} aria-hidden="true">
-        <div className={styles.phone}>
-          <span className={styles.timer}>25:00</span>
-          <span className={styles.dim}>foco · lofi</span>
-        </div>
+      <div className={`${styles.box} ${styles.sakura}`}>
+        {/* eslint-disable-next-line @next/next/no-img-element -- site estático, sem otimização de imagem */}
+        <img
+          src="/pomodoro-sakura.webp"
+          alt="Cerejeira florida dentro do anel do timer, na tela do app"
+          width={334}
+          height={330}
+          className={styles.sakuraImage}
+        />
       </div>
     );
   }
