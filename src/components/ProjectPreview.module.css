@@ -1,5 +1,5 @@
 .box {
-  height: 200px;
+  height: 280px;
   background: var(--panel);
 }
 
@@ -31,21 +31,36 @@
 }
 
 .sakura {
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  position: relative;
   overflow: hidden;
-  background: #1d0f13;
+  background:
+    radial-gradient(260px 200px at 50% 55%, rgba(242, 167, 187, 0.22), rgba(242, 167, 187, 0) 70%),
+    var(--panel);
 }
-.sakuraImage {
+.device {
+  position: absolute;
+  left: 50%;
+  top: -128px;
+  width: 300px;
+  translate: -50% 0;
+  rotate: -8deg;
+  padding: 9px;
+  border-radius: 44px;
+  background: #0c0507;
+  box-shadow:
+    0 0 0 1px rgba(233, 207, 192, 0.16),
+    0 24px 60px rgba(0, 0, 0, 0.6);
+  transition: translate 0.5s cubic-bezier(0.2, 0.7, 0.2, 1), rotate 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.screen {
+  display: block;
   width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 50% 38%;
-  transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+  height: auto;
+  border-radius: 35px;
 }
-:where(li:hover) .sakuraImage {
-  transform: scale(1.08);
+:where(li:hover) .device {
+  translate: -50% -8px;
+  rotate: -5deg;
 }
 
 .chat {
@@ -124,8 +139,11 @@
   :where(li:hover) .answer {
     animation: none;
   }
-  :where(li:hover) .sakuraImage,
   :where(li:hover) .question {
     transform: none;
+  }
+  :where(li:hover) .device {
+    translate: -50% 0;
+    rotate: -8deg;
   }
 }

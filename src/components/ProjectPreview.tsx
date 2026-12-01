@@ -23,14 +23,16 @@ export function ProjectPreview({ kind }: { kind: Preview }) {
   if (kind === "pomodoro") {
     return (
       <div className={`${styles.box} ${styles.sakura}`}>
-        {/* eslint-disable-next-line @next/next/no-img-element -- site estático, sem otimização de imagem */}
-        <img
-          src="/pomodoro-sakura.webp"
-          alt="Cerejeira florida dentro do anel do timer, na tela do app"
-          width={334}
-          height={330}
-          className={styles.sakuraImage}
-        />
+        <div className={styles.device}>
+          {/* eslint-disable-next-line @next/next/no-img-element -- site estático, sem otimização de imagem */}
+          <img
+            src="/pomodoro-app.webp"
+            alt="Tela do app Sakura com a trilha do ciclo completa e a cerejeira florida"
+            width={780}
+            height={1520}
+            className={styles.screen}
+          />
+        </div>
       </div>
     );
   }
