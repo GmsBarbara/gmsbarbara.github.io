@@ -1,0 +1,125 @@
+.receipt {
+  --paper: #ffffff;
+  margin: 0;
+  width: min(100%, 22rem);
+  padding: 1.75rem 1.5rem 2.25rem;
+  background: var(--paper);
+  color: var(--thermal);
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  line-height: 1.6;
+  transform: rotate(1.5deg);
+  box-shadow: 0 18px 40px -22px rgba(27, 42, 65, 0.45);
+  position: relative;
+  animation: print 900ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  transform-origin: top center;
+}
+
+/* Borda serrilhada de papel térmico, em cima e embaixo. */
+.receipt::before,
+.receipt::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 10px;
+  background:
+    linear-gradient(-45deg, var(--paper) 5px, transparent 0) 0 0 / 10px 10px repeat-x,
+    linear-gradient(45deg, var(--paper) 5px, transparent 0) 0 0 / 10px 10px repeat-x;
+}
+.receipt::before {
+  top: -10px;
+  transform: rotate(180deg);
+}
+.receipt::after {
+  bottom: -10px;
+}
+
+.head {
+  text-align: center;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px dashed var(--thermal-light);
+}
+.head p {
+  margin: 0;
+}
+.store {
+  font-weight: 600;
+  font-size: 1rem;
+}
+
+.items {
+  list-style: none;
+  margin: 0;
+  padding: 0.75rem 0;
+  border-bottom: 1px dashed var(--thermal-light);
+}
+
+.line {
+  display: grid;
+  grid-template-columns: auto auto 1fr auto;
+  align-items: baseline;
+  gap: 0.5rem;
+}
+.code {
+  color: var(--thermal-light);
+}
+.item {
+  white-space: nowrap;
+}
+.dots {
+  border-bottom: 1px dotted var(--thermal-light);
+  transform: translateY(-0.25em);
+}
+.detail {
+  color: var(--thermal-light);
+  white-space: nowrap;
+}
+
+.count {
+  margin: 0.75rem 0 0;
+}
+
+.total {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: 0.5rem 0 0;
+  padding: 0.5rem 0.25rem;
+  font-weight: 600;
+  font-size: 0.9375rem;
+  background: var(--tag);
+  color: var(--ink);
+}
+
+.thanks {
+  margin: 1rem 0 0;
+  text-align: center;
+  color: var(--thermal-light);
+}
+
+@keyframes print {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    clip-path: inset(0 0 -20px 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .receipt {
+    animation: none;
+  }
+}
+
+@media (max-width: 420px) {
+  .receipt {
+    transform: none;
+    font-size: 0.75rem;
+    padding-inline: 1rem;
+  }
+  .detail {
+    display: none;
+  }
+}
