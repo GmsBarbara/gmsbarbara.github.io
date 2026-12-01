@@ -37,7 +37,19 @@ export function ProjectPreview({ kind }: { kind: Preview }) {
     );
   }
 
-  if (kind === "chat") {
+  if (kind === "chat" || kind === "dados") {
+    const shot =
+      kind === "chat"
+        ? {
+            src: "/trecho-app.webp",
+            alt: "Tela do assistente respondendo sobre aviso prévio, com a fonte na página 3 aberta ao lado",
+            height: 590,
+          }
+        : {
+            src: "/dados-app.webp",
+            alt: "Dashboard com pedidos entregues, prazo médio, atrasos e o gráfico da nota caindo conforme o atraso",
+            height: 591,
+          };
     return (
       <div className={`${styles.box} ${styles.browserBox}`}>
         <div className={styles.browser}>
@@ -47,13 +59,7 @@ export function ProjectPreview({ kind }: { kind: Preview }) {
             <span />
           </div>
           {/* eslint-disable-next-line @next/next/no-img-element -- site estático, sem otimização de imagem */}
-          <img
-            src="/trecho-app.webp"
-            alt="Tela do assistente respondendo sobre aviso prévio, com a fonte na página 3 aberta ao lado"
-            width={760}
-            height={590}
-            className={styles.browserShot}
-          />
+          <img src={shot.src} alt={shot.alt} width={760} height={shot.height} className={styles.browserShot} />
         </div>
       </div>
     );

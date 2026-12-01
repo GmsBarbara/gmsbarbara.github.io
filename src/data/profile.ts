@@ -62,6 +62,18 @@ export const projects: Project[] = [
       { label: "Ver código", href: "https://github.com/GmsBarbara/assistente-documentos" },
     ],
   },
+  {
+    slug: "analise-ecommerce",
+    name: "Análise de entregas",
+    summary: "Como o atraso derruba a nota em 96 mil pedidos do e-commerce brasileiro. Pipeline em PHP + SQL, estatística em Python e dashboard.",
+    stack: ["PHP", "SQL", "Python"],
+    status: "publicado",
+    preview: "dados",
+    links: [
+      { label: "Abrir dashboard", href: "https://gmsbarbara.github.io/analise-ecommerce/" },
+      { label: "Ver código", href: "https://github.com/GmsBarbara/analise-ecommerce" },
+    ],
+  },
 ];
 
 export const steps: Step[] = [
