@@ -1,103 +1,111 @@
-import { Receipt } from "@/components/Receipt";
-import { experience, profile, projects } from "@/data/profile";
+import { ContactForm } from "@/components/ContactForm";
+import { ProjectPreview } from "@/components/ProjectPreview";
+import { profile, projects, steps } from "@/data/profile";
 import styles from "./page.module.css";
 
 export default function Home() {
-  const published = projects.filter((p) => p.status === "publicado");
-  const upcoming = projects.filter((p) => p.status === "em construção");
-
   return (
-    <main className={styles.page}>
-      <section className={styles.hero} aria-labelledby="nome">
-        <div className={styles.heroText}>
-          <h1 id="nome" className={styles.name}>
-            {profile.name}
-          </h1>
-          <p className={styles.role}>{profile.role}</p>
-          <p className={styles.intro}>{profile.intro}</p>
-          <nav className={styles.actions} aria-label="Links principais">
-            <a className={styles.primary} href="#projetos">
-              Ver projetos
-            </a>
-            <a href={profile.github} target="_blank" rel="noreferrer">
-              GitHub
-            </a>
-            <a href={profile.linkedin} target="_blank" rel="noreferrer">
-              LinkedIn
-            </a>
-          </nav>
-        </div>
-        <Receipt />
-      </section>
+    <div className={styles.page}>
+      <nav className={styles.nav} aria-label="Navegação principal">
+        <a href="#projetos">Projetos</a>
+        <a href="#processo">Processo</a>
+        <a href="#contato" className={styles.navCta}>
+          Fale comigo
+        </a>
+      </nav>
 
-      <section id="projetos" className={styles.section} aria-labelledby="titulo-projetos">
-        <h2 id="titulo-projetos" className={styles.heading}>
-          Projetos
-        </h2>
-
-        <ul className={styles.projects}>
-          {published.map((project) => (
-            <li key={project.slug} className={styles.project}>
-              <h3 className={styles.projectName}>{project.name}</h3>
-              <p>{project.summary}</p>
-              <ul className={styles.stack} aria-label="Tecnologias">
-                {project.stack.map((tech) => (
-                  <li key={tech}>{tech}</li>
-                ))}
-              </ul>
-              {project.links.map((link) => (
-                <a key={link.href} href={link.href} target="_blank" rel="noreferrer">
-                  {link.label}
-                </a>
-              ))}
-            </li>
-          ))}
-        </ul>
-
-        {upcoming.length > 0 && (
-          <div className={styles.upcoming}>
-            <h3 className={styles.subheading}>Em construção</h3>
-            <ul>
-              {upcoming.map((project) => (
-                <li key={project.slug}>
-                  <strong>{project.name}.</strong> {project.summary}
-                </li>
-              ))}
-            </ul>
+      <main>
+        <section className={styles.hero} aria-labelledby="titulo">
+          <div className={styles.heroText}>
+            <p className={styles.role}>{profile.role}</p>
+            <h1 id="titulo" className={styles.title}>
+              Construo sistemas que aguentam o <em>dia a dia</em> de verdade.
+            </h1>
+            <p className={styles.intro}>{profile.intro}</p>
+            <div className={styles.actions}>
+              <a href="#projetos" className={styles.primary}>
+                Ver projetos
+              </a>
+              <a href={profile.github} className={styles.secondary} target="_blank" rel="noreferrer">
+                GitHub
+              </a>
+            </div>
           </div>
-        )}
-      </section>
 
-      <section className={styles.section} aria-labelledby="titulo-experiencia">
-        <h2 id="titulo-experiencia" className={styles.heading}>
-          Experiência
-        </h2>
-        <ol className={styles.timeline}>
-          {experience.map((role) => (
-            <li key={`${role.title}-${role.period}`} className={styles.entry}>
-              <p className={styles.period}>{role.period}</p>
-              <div>
-                <h3 className={styles.roleTitle}>
-                  {role.title} <span className={styles.company}>na {role.company}</span>
-                </h3>
-                <p>{role.description}</p>
-              </div>
-            </li>
-          ))}
-        </ol>
-      </section>
+          <div className={styles.portrait}>
+            <div className={styles.glow} aria-hidden="true" />
+            {/* eslint-disable-next-line @next/next/no-img-element -- site estático, sem otimização de imagem */}
+            <img src="/barbara.webp" alt={`Foto de ${profile.name}`} className={styles.photo} width={760} height={1021} />
+            <div className={`${styles.badge} ${styles.badgeLeft}`}>
+              <p className={styles.badgeNumber}>{profile.since}</p>
+              <p className={styles.badgeText}>{profile.sinceLabel}</p>
+            </div>
+            <div className={`${styles.badge} ${styles.badgeRight}`}>
+              <p className={styles.badgeLabel}>Foco</p>
+              <p className={styles.badgeStrong}>{profile.focus}</p>
+            </div>
+          </div>
+        </section>
 
-      <footer className={styles.footer}>
-        <h2 className={styles.heading}>Contato</h2>
-        <p>
-          Estou aberta a novas oportunidades como desenvolvedora full stack. O jeito mais rápido de falar comigo é
-          pelo e-mail <a href={`mailto:${profile.email}`}>{profile.email}</a> ou pelo{" "}
-          <a href={profile.linkedin} target="_blank" rel="noreferrer">
-            LinkedIn
-          </a>
-          .
-        </p>
-      </footer>
-    </main>
+        <section id="projetos" className={styles.section} aria-labelledby="titulo-projetos">
+          <h2 id="titulo-projetos" className={styles.heading}>
+            Projetos
+          </h2>
+          <ul className={styles.projects}>
+            {projects.map((project) => (
+              <li key={project.slug} className={styles.card}>
+                <ProjectPreview kind={project.preview} />
+                <div className={styles.cardBody}>
+                  <h3 className={styles.cardTitle}>{project.name}</h3>
+                  <p className={styles.cardText}>
+                    {project.summary}
+                    {project.status === "em construção" && " Em construção."}
+                  </p>
+                  <p className={styles.stack}>{project.stack.join(" · ")}</p>
+                  {project.links.map((link) => (
+                    <a key={link.href} href={link.href} target="_blank" rel="noreferrer" className={styles.cardLink}>
+                      {link.label}
+                    </a>
+                  ))}
+                </div>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <section id="processo" className={`${styles.section} ${styles.panel}`} aria-labelledby="titulo-processo">
+          <h2 id="titulo-processo" className={styles.heading}>
+            Do problema ao deploy
+          </h2>
+          <ol className={styles.steps}>
+            {steps.map((step, index) => (
+              <li key={step.title} className={styles.step}>
+                <span className={styles.stepNumber} aria-hidden="true">
+                  {index + 1}
+                </span>
+                <strong className={styles.stepTitle}>{step.title}</strong>
+                <span className={styles.stepText}>{step.description}</span>
+              </li>
+            ))}
+          </ol>
+        </section>
+
+        <section id="contato" className={styles.contact} aria-labelledby="titulo-contato">
+          <div className={styles.contactText}>
+            <h2 id="titulo-contato" className={styles.contactTitle}>
+              Vamos construir algo <em>juntos</em>.
+            </h2>
+            <a href={`mailto:${profile.email}`}>{profile.email}</a>
+            <a href={profile.linkedin} target="_blank" rel="noreferrer">
+              linkedin.com/in/devbarbara
+            </a>
+            <p className={styles.signature} aria-hidden="true">
+              Barbara
+            </p>
+          </div>
+          <ContactForm email={profile.email} />
+        </section>
+      </main>
+    </div>
   );
 }

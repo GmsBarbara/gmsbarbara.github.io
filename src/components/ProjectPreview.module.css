@@ -1,0 +1,92 @@
+.box {
+  height: 200px;
+  background: var(--panel);
+}
+
+.code {
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+  background: var(--code);
+  font-family: ui-monospace, "SFMono-Regular", Menlo, monospace;
+  font-size: 13px;
+  line-height: 1.7;
+  color: #c9a9b2;
+}
+
+.dim {
+  color: var(--muted);
+  font-size: 12px;
+}
+.code .dim {
+  color: #6f5a5e;
+  font-size: 13px;
+}
+
+.plus {
+  color: #9fd3a8;
+}
+.minus {
+  color: #e58a9e;
+}
+
+.center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.phone {
+  width: 104px;
+  height: 176px;
+  border: 2px solid var(--rose);
+  border-radius: 22px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}
+
+.timer {
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--heading);
+}
+
+.chat {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 12px;
+  padding: 24px;
+  font-size: 13px;
+}
+
+.question,
+.answer {
+  padding: 8px 12px;
+  border-radius: 12px;
+  max-width: 80%;
+}
+.question {
+  align-self: flex-end;
+  background: var(--wine);
+  color: var(--heading);
+}
+.answer {
+  align-self: flex-start;
+  background: var(--line);
+}
+
+.bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 14px;
+  padding: 28px 32px;
+}
+.bars span {
+  flex: 1;
+  background: var(--rose);
+  border-radius: 4px 4px 0 0;
+}
