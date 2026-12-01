@@ -63,30 +63,7 @@
   rotate: -5deg;
 }
 
-.chat {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 12px;
-  padding: 24px;
-  font-size: 13px;
-}
 
-.question,
-.answer {
-  padding: 8px 12px;
-  border-radius: 12px;
-  max-width: 80%;
-}
-.question {
-  align-self: flex-end;
-  background: var(--wine);
-  color: var(--heading);
-}
-.answer {
-  align-self: flex-start;
-  background: var(--line);
-}
 
 .bars {
   display: flex;
@@ -116,15 +93,52 @@
   animation-delay: 0.2s;
 }
 
-.question,
-.answer {
-  transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
+
+.browserBox {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(260px 180px at 50% 60%, rgba(233, 207, 192, 0.16), rgba(233, 207, 192, 0) 70%),
+    var(--panel);
 }
-:where(li:hover) .question {
-  transform: translateX(-6px);
+.browser {
+  position: absolute;
+  left: 50%;
+  top: 30px;
+  width: 330px;
+  translate: -50% 0;
+  rotate: -4deg;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #ffffff;
+  box-shadow:
+    0 0 0 1px rgba(233, 207, 192, 0.2),
+    0 24px 60px rgba(0, 0, 0, 0.55);
+  transition:
+    translate 0.5s cubic-bezier(0.2, 0.7, 0.2, 1),
+    rotate 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
-:where(li:hover) .answer {
-  animation: type 0.5s 0.15s both;
+.browserBar {
+  display: flex;
+  gap: 6px;
+  padding: 9px 12px;
+  background: #f4f3f1;
+  border-bottom: 1px solid #ebe9e6;
+}
+.browserBar span {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #d6d3ce;
+}
+.browserShot {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+:where(li:hover) .browser {
+  translate: -50% -8px;
+  rotate: -2deg;
 }
 
 @keyframes type {
@@ -135,12 +149,12 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  :where(li:hover) .code > span,
-  :where(li:hover) .answer {
+  :where(li:hover) .code > span {
     animation: none;
   }
-  :where(li:hover) .question {
-    transform: none;
+  :where(li:hover) .browser {
+    translate: -50% 0;
+    rotate: -4deg;
   }
   :where(li:hover) .device {
     translate: -50% 0;

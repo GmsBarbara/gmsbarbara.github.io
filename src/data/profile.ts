@@ -53,11 +53,14 @@ export const projects: Project[] = [
   {
     slug: "assistente-documentos",
     name: "Assistente de documentos",
-    summary: "Responde perguntas sobre PDFs citando o trecho de origem.",
-    stack: ["TypeScript", "IA", "RAG"],
-    status: "em construção",
+    summary: "Responde perguntas sobre PDFs citando a página de origem, com busca híbrida e IA opcional. Roda no navegador.",
+    stack: ["React", "TypeScript", "RAG"],
+    status: "publicado",
     preview: "chat",
-    links: [],
+    links: [
+      { label: "Abrir app", href: "https://gmsbarbara.github.io/assistente-documentos/" },
+      { label: "Ver código", href: "https://github.com/GmsBarbara/assistente-documentos" },
+    ],
   },
 ];
 

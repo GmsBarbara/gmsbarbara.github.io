@@ -39,9 +39,22 @@ export function ProjectPreview({ kind }: { kind: Preview }) {
 
   if (kind === "chat") {
     return (
-      <div className={`${styles.box} ${styles.chat}`} aria-hidden="true">
-        <span className={styles.question}>O que diz a cláusula 4?</span>
-        <span className={styles.answer}>Aviso de 30 dias. Fonte: contrato.pdf, p. 3</span>
+      <div className={`${styles.box} ${styles.browserBox}`}>
+        <div className={styles.browser}>
+          <div className={styles.browserBar} aria-hidden="true">
+            <span />
+            <span />
+            <span />
+          </div>
+          {/* eslint-disable-next-line @next/next/no-img-element -- site estático, sem otimização de imagem */}
+          <img
+            src="/trecho-app.webp"
+            alt="Tela do assistente respondendo sobre aviso prévio, com a fonte na página 3 aberta ao lado"
+            width={760}
+            height={590}
+            className={styles.browserShot}
+          />
+        </div>
       </div>
     );
   }
